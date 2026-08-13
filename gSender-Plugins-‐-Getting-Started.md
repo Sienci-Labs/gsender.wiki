@@ -91,6 +91,8 @@ Important fields:
 
 The `capabilities` block is the plugin’s access list. gSender uses it to decide which bridge calls and live subscriptions the plugin may use — anything not listed is denied.
 
+This block will be populated during the plugin import process. For your testing purposes, you can leave it blank and import your plugin, or you can fill it in yourself.
+
 ```json
 "capabilities": {
   "requestTypes": ["gcode:load:to:visualizer"],
@@ -105,9 +107,44 @@ The `capabilities` block is the plugin’s access list. gSender uses it to decid
 | `topics` | Live subscriptions the plugin can open (`workspace`, `redux`) |
 | `allowedFunctions` | SDK symbols the plugin is expected to use (e.g. `gcode`, `useWorkspaceState`) — used for scanning / review |
 
-Only request what you need. Empty or missing capabilities means no bridge access.
+#### Request Types
 
-### 3. Install and build
+This table lists the request types that will be used depending on what you have imported from the SDK.
+
+| SDK Import | Request Type |
+|------------|-------------------|
+| `gsender` | All Request Types |
+| `machine` | `machine:get:context`, `machine:command` |
+| `gcode` | `gcode:load:to:visualizer` |
+| `workspace` | `workspace:get:state` |
+| `getWorkspaceState` | `workspace:get:state` |
+| `redux` | `redux:get:state` |
+| `getReduxState` | `redux:get:state` |
+| `getSelector` | `redux:get:state` |
+
+#### Topics
+
+This table lists the topics that will be used depending on what you have imported from the SDK.
+
+| SDK Import | Topic |
+|------------|-------------------|
+| `subscribeWorkspaceState` | `workspace` |
+| `subscribeSelector` | `redux` |
+| `useWorkspaceState` | `workspace` |
+| `useTypedSelector` | `redux` |
+
+### 3. Edit your vite.config
+In order for your plugin to work, you will need to import the vite plugin from the SDK into your vite.config. Add it to the `plugins` section like so:
+```js
+import gsenderPlugin from "@sienci/gsender-plugin-sdk/vite";
+
+export default defineConfig({
+    plugins: [gsenderPlugin()],
+    [...]
+});
+```
+
+### 4. Install and build
 
 ```bash
 npm install
@@ -116,7 +153,7 @@ npm run build
 
 That writes the production bundle to `ui/` (this folder is build output — rebuild after code changes).
 
-### 4. Load it in gSender
+### 5. Load it in gSender
 
 **Developing against the gSender repo**
 
@@ -136,7 +173,7 @@ Copy the whole plugin folder (including built `ui/`) into the plugins directory:
 
 Exact path is also shown under **Tools → Plugins**. Then restart gSender and enable the plugin if needed.
 
-### 5. Open it
+### 6. Open it
 
 Go to **Tools** → your plugin’s card/label. You should see your UI in the panel.
 
