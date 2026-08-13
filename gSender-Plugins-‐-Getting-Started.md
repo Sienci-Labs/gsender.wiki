@@ -91,7 +91,7 @@ Important fields:
 
 The `capabilities` block is the plugin’s access list. gSender uses it to decide which bridge calls and live subscriptions the plugin may use — anything not listed is denied.
 
-This block will be populated during the plugin import process. For your testing purposes, you can leave it blank and import your plugin, or you can fill it in yourself.
+This block will be populated during the plugin import process. For development testing, you need to fill it in yourself.
 
 ```json
 "capabilities": {
