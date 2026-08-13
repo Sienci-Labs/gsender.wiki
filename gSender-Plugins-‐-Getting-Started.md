@@ -109,7 +109,7 @@ This block will be populated during the plugin import process. For development t
 
 #### Request Types
 
-This table lists the request types that will be used depending on what you have imported from the SDK.
+This table lists the request types that will be required depending on what symbols you have used from the SDK.
 
 | SDK Import | Request Type |
 |------------|-------------------|
@@ -124,7 +124,7 @@ This table lists the request types that will be used depending on what you have 
 
 #### Topics
 
-This table lists the topics that will be used depending on what you have imported from the SDK.
+This table lists the topics that will be required depending on what symbols you have used from the SDK.
 
 | SDK Import | Topic |
 |------------|-------------------|
